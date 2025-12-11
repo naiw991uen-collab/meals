@@ -1,0 +1,44 @@
+<div class="auth-bg vh-100 d-flex justify-content-center align-items-center">
+
+    <div class="auth-card">
+
+        <h1 class="title">Create Account 👋</h1>
+        <p class="subtitle">Register to start your culinary journey</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="SubmitData()">
+
+            <div class="input-row">
+                <div class="input-group-custom">
+                    <label for="fname">First Name</label>
+                    <input type="text" id="fname" formControlName="fname">
+                </div>
+
+                <div class="input-group-custom">
+                    <label for="lname">Last Name</label>
+                    <input type="text" id="lname" formControlName="lname">
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group-custom">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" formControlName="age">
+                </div>
+
+                <div class="input-group-custom">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" formControlName="email">
+                </div>
+            </div>
+
+            <div class="input-group-custom">
+                <label for="password">Password</label>
+                <input type="password" id="password" formControlName="password">
+            </div>
+
+            <button class="btn-custom mt-3 w-100">Register</button>
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,46 @@
+@if (isLoading()) {
+    <p style="background-color: #8e7723; color: white;" class="text-center fs-2 mt-5">
+        Is Loading
+    </p>
+} @else if (error()) {
+    <p style="background-color: #aaaa22; color: white;">
+        Error ya User
+    </p>
+} @else {
+
+    <div class="row m-auto text-center">
+
+        @for (recipe of (meals()?.recipes ?? []); track recipe; let index = $index) {
+
+            <div class="col-lg-3 col-md-6 col-sm-12 mt-5">
+                <img [src]="recipe.image" alt="{{ recipe.name }}" 
+                     style="width: 300px; height: 300px; object-fit: cover;">
+                <h3 class="m-auto mt-4">{{ recipe.name }}</h3>
+                <button class="btn btn-success mt-3 btn-lg" (click)="openRecipeModal(recipe)">
+                    View Recipe
+                </button>
+            </div>
+        }
+
+    </div>
+}
+<div class="modal fade" id="recipeModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ selectedRecipe?.name }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img [src]="selectedRecipe?.image" alt="{{ selectedRecipe?.name }}" 
+             style="width: 400px; height: 400px; object-fit: cover;" class="mb-3">
+        <h4>You will be redirected to the next page</h4>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" (click)="goToSingleRecipe(selectedRecipe?.id)">Yes</button>
+         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+  </div>
+

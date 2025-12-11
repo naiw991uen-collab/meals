@@ -1,0 +1,66 @@
+@if (isLoading()) {
+    <p style="background-color: #8e7723; color: white;" class="text-center fs-2 mt-5">
+        Is Loading
+    </p>
+} @else if (error()) {
+    <p style="background-color: #aaaa22; color: white;" class="text-center fs-3 mt-5">
+        {{ error() }}
+    </p>
+} @else {
+
+    <div class="container mt-5">
+
+        <h1 class="text-center mb-4">{{ recipe()?.name }}</h1>
+
+        <div class="text-center mb-4">
+            <img [src]="recipe()?.image" alt="{{ recipe()?.name }}" 
+                 style="width: 400px; height: 400px; object-fit: cover;" class="rounded shadow">
+        </div>
+
+        <p class="text-center fs-3 mb-4">
+            <strong>Prep Time:</strong> {{ recipe()?.prepTimeMinutes }} minutes
+        </p>
+        <p class="text-center fs-3 mb-4">
+            <strong>Cook Time:</strong> {{ recipe()?.cookTimeMinutes}} minutes
+        </p>
+        <p class="text-center fs-3 mb-4">
+            <strong>Cuisine:</strong> {{ recipe()?.cuisine}} 
+        </p>
+        <p class="text-center fs-3 mb-4">
+            <strong>Calories:</strong> {{ recipe()?.caloriesPerServing}} Calories
+        </p>
+        
+        
+        <div class="row">
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-success text-white text-center fs-2">
+                        Ingredients
+                    </div>
+                    <ul class="list-group list-group-flush p-3">
+                        @for (ing of recipe()?.ingredients; track ing) {
+                            <li class="list-group-item text-center fs-5">{{ ing }}</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-primary text-white text-center fs-2">
+                        Instructions
+                    </div>
+                    <ol class="list-group list-group-flush p-3">
+                        @for (step of recipe()?.instructions; track step) {
+                            <li class="list-group-item text-center fs-5">{{ step }}</li>
+                        }
+                    </ol>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+}

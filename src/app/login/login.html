@@ -1,0 +1,25 @@
+<div class="auth-bg vh-100 d-flex justify-content-center align-items-center">
+
+    <div class="auth-card">
+
+        <h1 class="title text-center">Welcome👋</h1>
+        <p class="subtitle">Login to continue</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="SubmitData()">
+
+            <div class="input-group-custom">
+                <label for="username">Username</label>
+                <input type="text" id="username" formControlName="username">
+            </div>
+
+            <div class="input-group-custom">
+                <label for="password">Password</label>
+                <input type="password" id="password" formControlName="password">
+            </div>
+
+            <button class="btn-custom mt-3 w-100">Login</button>
+        </form>
+
+    </div>
+
+</div>
